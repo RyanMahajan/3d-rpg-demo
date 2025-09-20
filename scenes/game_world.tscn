@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://b41j764cvo22a"]
+
+[ext_resource type="PackedScene" uid="uid://lwpbxrjfg5ux" path="res://game_assets/KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/floor_dirt_large.gltf" id="1_47u71"]
+[ext_resource type="PackedScene" uid="uid://ch2nwjlen0y6x" path="res://scenes/player.tscn" id="2_ywgp6"]
+[ext_resource type="Shader" uid="uid://c5kuldf5tkmx4" path="res://shader/game_world.gdshader" id="3_ywgp6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e08lw"]
+size = Vector3(4.020508, 0.19146729, 4.003479)
+
+[sub_resource type="Environment" id="Environment_47u71"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_0vfqx"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wbbl4"]
+render_priority = 0
+shader = ExtResource("3_ywgp6")
+shader_parameter/pixel_size = 4
+
+[node name="game_world" type="Node3D"]
+
+[node name="Area3D" type="StaticBody3D" parent="."]
+
+[node name="floor_dirt_large2" parent="Area3D" instance=ExtResource("1_47u71")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0024414063, -0.02432251, 0.024749756)
+shape = SubResource("BoxShape3D_e08lw")
+
+[node name="player" parent="." instance=ExtResource("2_ywgp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5003958, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_47u71")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8462118, 0.5328468, 0, -0.5328468, 0.8462118, -0.035699844, 7, 9.636746)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.626646, 5.4701777)
+size = 6.1971827
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+mesh = SubResource("QuadMesh_0vfqx")
+surface_material_override/0 = SubResource("ShaderMaterial_wbbl4")
